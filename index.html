@@ -89,7 +89,7 @@ a{color:var(--accent)}
 <div class="card">
 <div id="reader"></div>
 <div class="row"><button class="btn ghost" id="camBtn">Nyalakan kamera</button></div>
-<p class="hint">Arahkan barcode ke kamera, bagian mana pun di layar akan terbaca. Dekatkan atau jauhkan sampai fokus. Kalau tidak bisa menyala, pakai scanner USB atau input manual di atas.</p>
+<p class="hint">Taruh barcode di dalam kotak putih, jarak sekitar 15–25 cm sampai garisnya tajam. Kalau tidak bisa menyala, pakai scanner USB atau input manual di atas.</p>
 </div>
 </section>
 
@@ -206,7 +206,7 @@ if(running){stopCam();return}
 if(typeof Html5Qrcode==="undefined"){$("result").className="bad";$("result").textContent="Library scanner gagal dimuat. Periksa internet.";return}
 scanner=scanner||new Html5Qrcode("reader");
 var F=Html5QrcodeSupportedFormats;
-scanner.start({facingMode:"environment"},{fps:20,formatsToSupport:[F.QR_CODE,F.CODE_128,F.CODE_39,F.EAN_13,F.EAN_8,F.UPC_A],experimentalFeatures:{useBarCodeDetectorIfSupported:true},videoConstraints:{facingMode:"environment",width:{ideal:1280},height:{ideal:720}}},record,function(){})
+scanner.start({facingMode:"environment"},{fps:15,qrbox:function(w,h){return {width:Math.floor(w*0.8),height:Math.floor(h*0.6)}},formatsToSupport:[F.QR_CODE,F.CODE_128,F.CODE_39,F.EAN_13,F.EAN_8,F.UPC_A]},record,function(){})
 .then(function(){running=true;$("camBtn").textContent="Matikan kamera"})
 .catch(function(){$("result").className="bad";$("result").textContent="Kamera tidak bisa dibuka. Pakai scanner USB atau input manual."});
 };
